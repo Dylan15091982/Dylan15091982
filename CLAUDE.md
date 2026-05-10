@@ -1,32 +1,32 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Ten plik zawiera wskazówki dla Claude Code (claude.ai/code) podczas pracy z kodem w tym repozytorium.
 
-## Repository Overview
+## Przegląd repozytorium
 
-This is a personal learning repository for the [Hugging Face NLP Course](https://huggingface.co/learn/nlp-course/) (German language edition), supplemented by an Android reference file. It contains Jupyter notebooks authored in Google Colab.
+Jest to osobiste repozytorium do nauki na podstawie [kursu NLP Hugging Face](https://huggingface.co/learn/nlp-course/) (edycja niemieckojęzyczna), uzupełnione o plik referencyjny dla Androida. Zawiera notebooki Jupyter tworzone w Google Colab.
 
-## Repository Structure
+## Struktura repozytorium
 
-- `course/de/chapter1/` — German-language chapter notebooks from the Hugging Face NLP course. Files follow the naming pattern `sectionN.ipynb`.
-- `PermissionActivity.txt` — Base64-encoded Android Java source (`com.android.cts.permissionapp.PermissionActivity`), a CTS utility that handles permission checking and requesting via intents and broadcasts. Decode with `base64 -d`.
+- `course/de/chapter1/` — notebooki rozdziałów kursu NLP Hugging Face w języku niemieckim. Pliki mają format nazwy `sectionN.ipynb`.
+- `PermissionActivity.txt` — źródło Java dla Androida zakodowane w Base64 (`com.android.cts.permissionapp.PermissionActivity`), narzędzie CTS obsługujące sprawdzanie i żądanie uprawnień przez intenty i broadcasty. Dekodowanie: `base64 -d`.
 
-## Running Notebooks
+## Uruchamianie notebooków
 
-Notebooks are designed for Google Colab. To run locally, install the required libraries first:
+Notebooki są przeznaczone dla Google Colab. Aby uruchomić lokalnie, najpierw zainstaluj wymagane biblioteki:
 
 ```bash
 pip install datasets evaluate transformers[sentencepiece]
 ```
 
-Then launch Jupyter:
+Następnie uruchom Jupyter:
 
 ```bash
 jupyter notebook course/de/chapter1/section10.ipynb
 ```
 
-## Key Conventions
+## Kluczowe konwencje
 
-- Notebooks install their own dependencies via `!pip install` in the first cell — replicate this pattern in new notebooks.
-- Hugging Face `pipeline()` calls in this course intentionally omit model names to demonstrate defaults (e.g., `pipeline("ner")`). In production code, always specify the model and revision explicitly.
-- The `HF_TOKEN` Colab secret is expected for authenticated Hub access; without it, only public models are available.
+- Notebooki instalują własne zależności przez `!pip install` w pierwszej komórce — stosuj ten wzorzec w nowych notebookach.
+- Wywołania `pipeline()` Hugging Face w tym kursie celowo pomijają nazwy modeli, aby pokazać wartości domyślne (np. `pipeline("ner")`). W kodzie produkcyjnym zawsze podawaj model i wersję jawnie.
+- Sekret Colaba `HF_TOKEN` jest wymagany do uwierzytelnionego dostępu do Huba; bez niego dostępne są tylko modele publiczne.
